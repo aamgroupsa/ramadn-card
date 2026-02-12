@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>بطاقة تهنئة خاصة</title>
+<style>
+body{
+    text-align:center;
+    font-family:Tahoma;
+    background:#f4f4f4;
+}
+
+.container{
+    margin-top:30px;
+}
+
+input{
+    padding:10px;
+    font-size:16px;
+    width:250px;
+}
+
+button{
+    padding:10px 20px;
+    font-size:16px;
+    cursor:pointer;
+    margin:10px;
+}
+
+.canvas-container{
+    position:relative;
+    display:inline-block;
+    margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<h2>اكتب اسمك للحصول على البطاقة</h2>
+
+<div class="container">
+    <input type="text" id="nameInput" placeholder="اكتب الاسم هنا">
+    <br>
+    <button onclick="generateImage()">عرض البطاقة</button>
+    <button onclick="downloadImage()">تحميل الصورة</button>
+</div>
+
+<div class="canvas-container">
+    <canvas id="canvas" width="800" height="800"></canvas>
+</div>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+const background = new Image();
+background.src = "design.png";
+
+background.onload = function(){
+    ctx.drawImage(background, 0, 0, canvas.width, canvas.height);
+}
+
+function generateImage(){
+    const name = document.getElementById("nameInput").value;
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(background, 0, 0, canvas.width, canvas.height);
+
+    ctx.font = "bold 60px Arial";
+    ctx.fillStyle = "#ffffff"; // لون النص
+    ctx.textAlign = "center";
+
+    // غير الأرقام حسب مكان الاسم في تصميمك
+    ctx.fillText(name, canvas.width/2, 600);
+}
+
+function downloadImage(){
+    const link = document.createElement('a');
+    link.download = "greeting.png";
+    link.href = canvas.toDataURL();
+    link.click();
+}
+</script>
+
+</body>
+</html>
